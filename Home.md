@@ -2,7 +2,7 @@
 
 ## Lab 8. Take Control: The PID Feedback Controller
 
-BY: Gretchen Wahoff and Jasmyne Huynh
+By: Gretchen Wahoff and Jasmyne Huynh
 Date: 4/6/26
 
 ## Introduction
