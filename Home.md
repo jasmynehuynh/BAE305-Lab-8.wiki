@@ -22,6 +22,9 @@ For this lab, the following items were used:
 * Battery Pack
 * Arduino IDE on a computer
 
+![image](https://github.com/user-attachments/assets/6c8f10c3-0f1f-42c1-94b5-9cfa0b17256f)
+*Image 1. Robot used for the following lab.*
+
 ### Part 1- PID Use
 
 For this part, we added code into our original code from Lab 6. We first included the PID library which was installed. Then we created variables for Setpoint, Measurement, Output, Kp, Ki, and Kd. We put our Setpoint value at 15 cm, the Kp value at 3, and then set the rest at zero. This was done to set up our code at a baseline. 
@@ -162,6 +165,9 @@ For this part of the lab, we integrated a map function to change the speed of th
   Serial.println(Speed);
 ```
 *Code used for Part 2 - Keep Your Distance.*
+
+![image](https://github.com/user-attachments/assets/b71d4300-8fc2-4b14-abd8-f8c0b6ff1831)
+*Image 2. Robot responding to a wall distance.*
 
 ## Discussion
 
