@@ -148,7 +148,7 @@ The code with the map function is below.
   Serial.println(Speed);
 ```
 
-For this part, we had to adjust the Kp, Ki, Kd values multiple times to get the right motor control. Once it was reached, it worked great.
+For this part, we had to adjust the Kp, Ki, Kd values multiple times to get the right motor control. The code in Part 1 shows the values that were used for the functioning robot. 
 
 ## Discussion
 
