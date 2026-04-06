@@ -12,12 +12,10 @@ Date: 4/6/26
 The goal of this lab is to implement a control system that allows a robot to drive around and maintain a set distance from objects. This was done through the use of an ultrasonic sensor and motors. In order to create a robot that functions in this way, a proportional-integral-derivative (PID) controller is used on Arduino IDE. After tuning the PID, the robot was able to successfully maintain a specific distance from an object. If it got too close, it then moved backwards to create the correct distance. 
 
 ## Methods/ Tests
-```cpp
 
-```
 
 ## Results
-### Part 1 PID Use
+### Part 1- PID Use
 
 For this part, we added code into our original code from Lab 6. We first included the PID library which was installed. Then we created variables for Setpoint, Measurement, Output, Kp, Ki, and Kd. We put our Setpoint value at 15 cm, the Kp value at 3, and then set the rest at zero. This was done to set up our code at a baseline. 
 
@@ -157,3 +155,4 @@ For this part, we had to adjust the Kp, Ki, Kd values multiple times to get the 
 
 ## Conclusion
 
+The most important things derived from this lab is how to use a PID to create steady motor function. This was done through adjusting Kp, Ki, and Kd until the "sweet spot" was reached and the robot functioned properly. The function of each is important to understand due to the way they can change the motor function. In addition to this, we also learned how to code a PID function properly. All in all, this lab was very insightful and we were able to apply the knowledge of a PID controller, learned in class and through simulations, to a real life application.
