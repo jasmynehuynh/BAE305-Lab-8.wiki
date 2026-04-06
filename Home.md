@@ -17,7 +17,7 @@ The goal of this lab is to implement a control system that allows a robot to dri
 ```
 
 ## Results
-#Part 1 PID Use
+### Part 1 PID Use
 
 For this part, we added code into our original code from Lab 6. We first included the PID library which was installed. Then we created variables for Setpoint, Measurement, Output, Kp, Ki, and Kd. We put our Setpoint value at 15 cm, the Kp value at 3, and then set the rest at zero. This was done to set up our code at a baseline. 
 
@@ -120,7 +120,7 @@ void loop() {
 
 For this part we used this code to verify that the PID was functioning with the initial values we chose. There was some minor adjustments needed to make the robot work, we needed to increase our setpoint value a little higher and also fix some of the code we had because it was driving backwards when it was supposed to drive forwards. Once we got the bugs fixed in the code, our system functioned properly. 
 
-# Part 2- Keep Your Distance
+### Part 2- Keep Your Distance
 
 For this part, we implemented the function "(map(output, 0, 255, -255, 255)" This moves the robot forward or backward depending on the objects distance and speed from the robot. This had our robot moving fast backwards if the object moved towards it fast. We chose to do the highest value our motor could function at which was 255. This was done because we wanted it to have full capability. 
 
