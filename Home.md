@@ -13,17 +13,35 @@ The goal of this lab is to implement a control system that allows a robot to dri
 
 ## Methods/ Tests
 
+For this lab, the following items were used:
 
-## Results
+* RedBoard
+* Ultrasonic sensor
+* Two Motors
+* Motor Driver
+* Battery Pack
+* Arduino IDE on a computer
+
 ### Part 1- PID Use
 
 For this part, we added code into our original code from Lab 6. We first included the PID library which was installed. Then we created variables for Setpoint, Measurement, Output, Kp, Ki, and Kd. We put our Setpoint value at 15 cm, the Kp value at 3, and then set the rest at zero. This was done to set up our code at a baseline. 
 
-The first addition to our code was "PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, REVERSE)" this line of code is how the PID controller is created. This paired with the Kp, Ki, Kd variables allows us to change the motor function by proportion, integral, and derivative. There is an option to put DIRECT instead of REVERSE. We did REVERSE in ours because the measuremenrt was lower than the setpoint. Each one is adjusted for separate reasons. 
+The first addition to our code was "PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, REVERSE)" this line of code is how the PID controller is created. This paired with the Kp, Ki, Kd variables allows us to change the motor function by proportion, integral, and derivative. There is an option to put DIRECT instead of REVERSE. We did REVERSE in ours because the measurement was lower than the setpoint. Kp, Ki, and Kd values were adjusted per lab manual. 
 
 After adding this to our function we included "myPID.SetTunings(Kp, Ki, Kd)" and "myPID.SetMode(AUTOMATIC)" in the setup function to initialize our PID. The first one allows us to adjust the PID values while the code is running. The second one is what turns the PID on. 
 
-Finally we added "myPID.Compute()" this is what actually runs the PID controller in our system. Below is our code with the added lines in it. 
+Finally we added "myPID.Compute()" this is what actually runs the PID controller in our system. The code can be found in the Results section.
+
+### Part 2- Keep Your Distance
+
+For this part, we implemented the function "(map(output, 0, 255, -255, 255)" This moves the robot forward or backward depending on the objects distance and speed from the robot. This had our robot moving fast backwards if the object moved towards it fast. We chose to do the highest value our motor could function at which was 255. This was done because we wanted it to have full capability. 
+
+Once the map function was added, we then modified our Kp, Ki, and Kd values in our system to create a smooth movement for the robot depending on the location of the object placed in front of it. The final values for our PID was, Kp = 10, Ki = 5, and Kd = 0. The setpoint was adjusted to 20 cm. The code can be found in the Results section. 
+
+## Results
+### Part 1- PID Use
+
+For this part we used this code to verify that the PID was functioning with the initial values we chose. There was some minor adjustments needed to make the robot work. We needed to slightly increase our setpoint value from 15 to 20. The robot was also initially only moving in reverse. To get the robot to be able to move forwards, the lab instructor had to be consulted. Once the code was debugged with help from our instructor, the code and robot functioned properly.
 
 ```cpp
 #include <SoftwareSerial.h>
@@ -115,16 +133,12 @@ void loop() {
   digitalWrite(trigPin, LOW); // turn off trig pin/ set it to a low voltage to turn off the ultrasonic signal allowing for it to reset.
   myPID.Compute(); //runs the PID controller in our system
 ```
-
-For this part we used this code to verify that the PID was functioning with the initial values we chose. There was some minor adjustments needed to make the robot work, we needed to increase our setpoint value a little higher and also fix some of the code we had because it was driving backwards when it was supposed to drive forwards. Once we got the bugs fixed in the code, our system functioned properly. 
+*Code used for Part 1 - PID Use.*
 
 ### Part 2- Keep Your Distance
 
-For this part, we implemented the function "(map(output, 0, 255, -255, 255)" This moves the robot forward or backward depending on the objects distance and speed from the robot. This had our robot moving fast backwards if the object moved towards it fast. We chose to do the highest value our motor could function at which was 255. This was done because we wanted it to have full capability. 
+For this part of the lab, we integrated a map function to change the speed of the robot depending on the speed on the object moving in front of it. After that was integrated, we had to tune the response of the robot by adjusting the Kp, Ki, and Kd values. We found Kp=10 , Ki=5 , and Kd=0 to work best for our system.
 
-Once the map function was added, we then modified our Kp, KI, and Kd values in our system to create a smooth movement for the robot depending on the location of the object placed infront of it. The final values for our PID was, Kp = 10, Ki = 5, and Kd = 0. The setpoint was adjusted to 20 cm. 
-
-The code with the map function is below. 
 ```cpp
   float duration, distance;
  
@@ -147,11 +161,13 @@ The code with the map function is below.
   Serial.print(", Speed = ");
   Serial.println(Speed);
 ```
-
-For this part, we had to adjust the Kp, Ki, Kd values multiple times to get the right motor control. The code in Part 1 shows the values that were used for the functioning robot. 
+*Code used for Part 2 - Keep Your Distance.*
 
 ## Discussion
 
+During this lab we learned how to integrate a PID system into an already existing system. We also learned that using a map function can be used to adjust the speed of our system depending on the speed of the object distance our ultrasonic sensor was reading.
+
+The biggest take away from this lab was how to adjust Ki, Kp, and Kd values. Since the values are all dependent on each other, it wasn’t a simple task. Our biggest issue our group faced was the overshoot of the robot. Using a chart provided by instructor, we were able to identify how to possibly adjust values to correct this. The chart also included rise time, settling time, and steady error. 
 
 ## Conclusion
 
